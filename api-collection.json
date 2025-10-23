@@ -1,0 +1,145 @@
+{
+  "info": {
+    "name": "Stock Keyword Analysis API",
+    "description": "Complete API collection for testing the Stock Keyword Analysis backend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:5000/",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": [""]
+        },
+        "description": "Check if the API is running and get endpoint information"
+      }
+    },
+    {
+      "name": "Get Competition Score",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"keyword\": \"sunset beach\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/competition",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "competition"]
+        },
+        "description": "Get the number of search results on Adobe Stock for a keyword"
+      }
+    },
+    {
+      "name": "Get Demand Score",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"keyword\": \"photography\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/demand",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "demand"]
+        },
+        "description": "Get Google Trends demand score (12-month average) for a keyword"
+      }
+    },
+    {
+      "name": "Get Keyword Suggestions",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"keyword\": \"sunset\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/suggestions",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "suggestions"]
+        },
+        "description": "Get related keyword suggestions from Google Trends"
+      }
+    },
+    {
+      "name": "Test Missing Keyword Error",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/competition",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "competition"]
+        },
+        "description": "Test error handling when keyword is missing"
+      }
+    },
+    {
+      "name": "Test Invalid Endpoint",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"keyword\": \"test\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/invalid",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "5000",
+          "path": ["api", "invalid"]
+        },
+        "description": "Test 404 error handling for invalid endpoint"
+      }
+    }
+  ]
+}
+
